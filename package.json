@@ -1,0 +1,13 @@
+{
+  "name": "danbooru-tag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fast Node.js Danbooru API helper with local tag/seen caching",
+  "bin": {
+    "danbooru-helper": "./danbooru_helper.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
