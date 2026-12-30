@@ -16,6 +16,7 @@ Prefer `node danbooru_helper.js` (configured via `.env` from `.env.example`) ove
 ## Tagging
 
 - Use only verified Danbooru tags (`general`, `artist`, `copyright`, `character`, `meta`); check aliases, implications, wiki definitions, and example posts when ambiguous.
+- Always run `verify-tags` and read its output **before** running `upload` (never chain `verify-tags && upload` in one command).
 - Auto-swap deprecated or missing tags to the closest verified existing tag (alias > wiki equivalent > parent/general).
 - If no accurate substitute exists, drop the tag and note it (plus whether a new tag may be warranted) in the summary.
 
@@ -27,6 +28,12 @@ Prefer `node danbooru_helper.js` (configured via `.env` from `.env.example`) ove
 - Prefer the highest-resolution, least-compressed original (e.g., Pixiv/lossless over compressed X/Twitter). If a lower-res version is already on Danbooru, flag it as a quality upgrade.
 - Set `parent-id` for minor edits, crops, text/textless variants, or re-exports of existing posts.
 - **Skip AI-generated art/accounts** (labels, bios, tags, warnings) and explain why.
+
+## Quality & Style
+
+- Skip rough sketches, flat or unrefined coloring, weak anatomy/proportions, QR-code/watermarked previews, or simple doodles that risk moderator deletion.
+- Prioritize polished character rendering (clean linework, intentional lighting/shading, strong composition) over raw resolution alone.
+- Avoid batch-uploading many works from the same borderline artist in one run; prefer proven artists with approved Danbooru posts and diversify sources.
 
 ## Autonomy & Escalation
 
