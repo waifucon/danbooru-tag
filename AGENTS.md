@@ -42,7 +42,7 @@ Prefer `node pixiv_helper.js` for quick Pixiv metadata, search, ranking, profile
 
 ## Quality & Style
 
-- Skip rough sketches, flat or unrefined coloring, weak anatomy/proportions, QR-code/watermarked previews, or simple doodles that risk moderator deletion.
+- Skip rough sketches, uneven/shaky linework, flat or amateur/dated coloring, stiff poses, weak anatomy/proportions, QR-code/watermarked previews, or simple doodles that risk moderator deletion.
 - Prioritize polished character rendering (clean linework, intentional lighting/shading, strong composition) over raw resolution alone.
 - Avoid batch-uploading many works from the same borderline artist in one run; prefer proven artists with approved Danbooru posts and diversify sources.
 
