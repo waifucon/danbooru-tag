@@ -3,8 +3,8 @@
 A small setup for using a browser-connected AI agent to help upload and tag stuff on Danbooru (mostly from Pixiv and X/Twitter) without doing all the repetitive clicking by hand.
 
 It uses a hybrid approach:
-- **Browser (Helium / Chromium via MCP):** for Pixiv/X browsing, checking art quality visually, rating.
-- **Local Node.js helper (`danbooru_helper.js`):** talks directly to Danbooru's API for fast duplicate checks, tag/alias verification with local caching, IQDB checks, artist lookups, and uploading. Uses Node built-ins only (no `npm install` needed).
+- **Browser (Helium / Chromium via MCP):** for X browsing and visual checks when needed.
+- **Local Node.js helpers (`danbooru_helper.js` & `pixiv_helper.js`):** talk directly to Danbooru's API (duplicate checks, tag/alias verification with local caching, IQDB checks, artist lookups/creation, and uploading) and Pixiv's ajax endpoints (artwork metadata, search, ranking, user profiles, and downloads). Uses Node built-ins only (no `npm install` needed).
 
 ## Quick setup
 
@@ -20,16 +20,20 @@ It uses a hybrid approach:
    - `uploads:create`
    - `uploads:show`
 
+   Optionally add `PIXIV_PHPSESSID` from a logged-in browser if you want `pixiv_helper.js` to access logged-in endpoints.
+
 2. Start your Chromium browser (I use Helium) with remote debugging on:
    ```bash
    /path/to/helium --remote-debugging-port=9222
    ```
 
-3. Test the helper script:
+3. Test the helper scripts:
    ```bash
    node danbooru_helper.js status
    node danbooru_helper.js verify-tags date_a_live 1girl solo
    node danbooru_helper.js check-dups 120433858
+   node pixiv_helper.js status
+   node pixiv_helper.js ranking --limit 5
    ```
 
 4. Open the folder in your agent and let it follow `AGENTS.md`.

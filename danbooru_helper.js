@@ -98,7 +98,7 @@ function makeHeaders({ authRequired = false, contentType = null, skipAuth = fals
 async function apiRequest(
   method,
   endpoint,
-  { params = null, body = null, authRequired = false, skipAuth = false, timeoutMs = 20000 } = {}
+  { params = null, body = null, authRequired = false, skipAuth = false } = {}
 ) {
   let url = `${getBaseUrl()}${endpoint}`;
   if (params) {
@@ -123,7 +123,6 @@ async function apiRequest(
       contentType: hasBody ? "application/json" : null,
     }),
     body: hasBody ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(timeoutMs),
   });
 
   const raw = await res.text();
@@ -333,7 +332,6 @@ async function cmdIqdb(argv) {
 
   const data = await apiRequest("GET", "/iqdb_queries.json", {
     params: { url },
-    timeoutMs: 30000,
   });
   const matches = (Array.isArray(data) ? data : []).map((item) => {
     const post = item.post || {};
@@ -396,7 +394,6 @@ async function cmdCreateArtist(argv) {
   const res = await apiRequest("POST", "/artists.json", {
     body: payload,
     authRequired: true,
-    timeoutMs: 30000,
   });
   console.log(JSON.stringify(res, null, 2));
 }
@@ -473,13 +470,11 @@ async function cmdUpload(argv) {
   if (flags["upload-id"]) {
     upload = await apiRequest("GET", `/uploads/${flags["upload-id"]}.json`, {
       authRequired: true,
-      timeoutMs: 30000,
     });
   } else {
     upload = await apiRequest("POST", "/uploads.json", {
       body: uploadPayload,
       authRequired: true,
-      timeoutMs: 60000,
     });
   }
 
@@ -491,7 +486,6 @@ async function cmdUpload(argv) {
     await new Promise((r) => setTimeout(r, 1000));
     upload = await apiRequest("GET", `/uploads/${upload.id}.json`, {
       authRequired: true,
-      timeoutMs: 30000,
     });
   }
 
@@ -529,7 +523,6 @@ async function cmdUpload(argv) {
   const post = await apiRequest("POST", "/posts.json", {
     body: postBody,
     authRequired: true,
-    timeoutMs: 60000,
   });
 
   console.log(

@@ -13,6 +13,17 @@ Prefer `node danbooru_helper.js` (configured via `.env` from `.env.example`) ove
 - `status`: Active, pending, deleted, and flagged counts.
 - `mark-seen <key> <status> [note]`: Cache processed/skipped IDs in `seen_ids.json`.
 
+## Pixiv Helper (`pixiv_helper.js`)
+
+Prefer `node pixiv_helper.js` for quick Pixiv metadata, search, ranking, profile, and download lookups (optionally uses `PIXIV_PHPSESSID` from `.env`). Always visually inspect artworks before uploading.
+
+- `illust <id1> <id2> ...`: Fetch artwork metadata (`w`, `h`, `aiType`, `xRestrict`, `tags`, `bookmarkCount`, `original`, `regular`).
+- `search <query> [--page 1] [--mode safe|r18|all] [--order date_d|popular_d] [--limit 20] [--min-res 1000]`: Search single-page non-AI illustrations.
+- `user <pixiv_user_id> [--works] [--limit 20]`: Fetch artist profile, bio, social links, and optional recent artwork IDs.
+- `ranking [--mode daily|weekly|monthly] [--page 1] [--limit 20]`: Fetch single-page Pixiv rankings.
+- `download <id1> <id2> ... [--out <dir>] [--regular]`: Download original (or `--regular` preview) images for visual inspection.
+- `status`: Verify `PIXIV_PHPSESSID` and show logged-in account info.
+
 ## Tagging
 
 - Use only verified Danbooru tags (`general`, `artist`, `copyright`, `character`, `meta`); check aliases, implications, wiki definitions, and example posts when ambiguous.
