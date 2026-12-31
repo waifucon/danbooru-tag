@@ -15,7 +15,7 @@ const ENV_FILE = path.join(BASE_DIR, ".env");
 const TAG_CACHE_FILE = path.join(BASE_DIR, "verified_tags.json");
 const SEEN_FILE = path.join(BASE_DIR, "seen_ids.json");
 const DEFAULT_BASE_URL = "https://danbooru.donmai.us";
-const USER_AGENT = "danbooru-tag-helper/1.0 (local personal script)";
+const USER_AGENT = "danbooru-tag-helper/1.0";
 const VALID_RATINGS = new Set(["g", "s", "q", "e"]);
 
 function loadEnv(filePath = ENV_FILE) {
