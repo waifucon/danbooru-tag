@@ -42,9 +42,9 @@ Prefer `node pixiv_helper.js` for quick Pixiv metadata, search, ranking, profile
 
 ## Quality & Style
 
-- Skip rough sketches, uneven/shaky or overly loose/sketchy lineart, flat or amateur/dated coloring, stiff poses, weak anatomy/proportions, QR-code/watermarked previews, or simple doodles that risk moderator deletion or sitting unapproved.
-- Scrutinize faces and anatomy closely before uploading: skip pieces with uncanny/off-model faces, awkward expressions, stiff/thin limbs, twisted torso-to-pelvis or awkward hip/leg angles, disconnected joints, or flat/weird hands and fingers, even if the linework is clean.
-- Avoid harsh, flat, or muddy/inconsistent airbrushed shading paired with minimal or repetitive backgrounds unless the character rendering itself is clearly standout.
+- Skip rough sketches, uneven/shaky or overly loose/sketchy lineart, flat or amateur/dated coloring, stiff poses, weak anatomy/proportions, QR-code/watermarked previews (including prominent centered handle badges/logos), or simple doodles that risk moderator deletion or sitting unapproved.
+- Scrutinize faces, proportions, and anatomy closely before uploading: skip pieces with uncanny/off-model faces, oversized/awkward head proportions or tight close-up crops that exaggerate the cranium, awkward expressions, stiff/thin limbs, twisted torso-to-pelvis or awkward hip/leg angles, disconnected joints, or flat/blocky/weird hands and fingers, even if the linework is clean.
+- Avoid harsh, flat, chalky, or muddy/inconsistent airbrushed shading, heavy grain/noise overlays, or distracting chromatic aberration paired with minimal, basic geometric/striped, or repetitive backgrounds unless the character rendering itself is clearly standout.
 - Judge every artwork on its own rendering polish. Even pieces from artists with approved posts can get deleted or stall pending if linework, shading, or anatomy is rough.
 - Prioritize polished character rendering (clean linework, intentional lighting/shading, strong composition) over raw resolution alone.
 - Avoid batch-uploading many works from the same borderline artist in one run; prefer proven artists with approved Danbooru posts and diversify sources.
